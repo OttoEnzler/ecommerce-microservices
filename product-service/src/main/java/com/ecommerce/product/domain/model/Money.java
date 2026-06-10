@@ -25,6 +25,9 @@ public record Money(BigDecimal amount, String currency) {
     }
 
     public Money multiply(int qty) {
+        if (qty <= 0) {
+            throw new IllegalArgumentException("Multiplier must be positive");
+        }
         return new Money(this.amount.multiply(BigDecimal.valueOf(qty)), this.currency);
     }
 }

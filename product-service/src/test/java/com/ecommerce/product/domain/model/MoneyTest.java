@@ -61,4 +61,18 @@ class MoneyTest {
         assertThatThrownBy(() -> usd.add(eur))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void multiplyByZeroThrowsIllegalArgument() {
+        Money price = new Money(new BigDecimal("10.00"), "USD");
+        assertThatThrownBy(() -> price.multiply(0))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void multiplyByNegativeThrowsIllegalArgument() {
+        Money price = new Money(new BigDecimal("10.00"), "USD");
+        assertThatThrownBy(() -> price.multiply(-2))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

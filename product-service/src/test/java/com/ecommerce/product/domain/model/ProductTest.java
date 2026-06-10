@@ -122,4 +122,39 @@ class ProductTest {
         assertThatThrownBy(() -> p.update("", "desc", CATEGORY))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void reserveZeroThrowsIllegalArgument() {
+        Product p = makeProduct();
+        assertThatThrownBy(() -> p.reserve(0))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void reserveNegativeThrowsIllegalArgument() {
+        Product p = makeProduct();
+        assertThatThrownBy(() -> p.reserve(-1))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void decrementStockNegativeThrowsIllegalArgument() {
+        Product p = makeProduct();
+        assertThatThrownBy(() -> p.decrementStock(-1))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void releaseNegativeThrowsIllegalArgument() {
+        Product p = makeProduct();
+        assertThatThrownBy(() -> p.release(-1))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void decrementStockToZeroSetsOutOfStock() {
+        Product p = makeProduct();
+        p.decrementStock(10);
+        assertThat(p.getStatus()).isEqualTo(ProductStatus.OUT_OF_STOCK);
+    }
 }

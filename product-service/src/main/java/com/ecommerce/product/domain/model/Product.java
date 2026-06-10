@@ -73,6 +73,9 @@ public class Product {
      * Reserves (temporarily holds) qty units. Throws if insufficient stock.
      */
     public void reserve(int qty) {
+        if (qty <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
         if (qty > stock.quantity()) {
             throw new StockInsufficientException(id, qty, stock.quantity());
         }
@@ -85,6 +88,9 @@ public class Product {
      * Releases qty units back (e.g., order cancellation).
      */
     public void release(int qty) {
+        if (qty <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
         stock = stock.increase(qty);
         recomputeStatus();
         updatedAt = LocalDateTime.now();
@@ -94,6 +100,9 @@ public class Product {
      * Final stock decrement on order confirmation.
      */
     public void decrementStock(int qty) {
+        if (qty <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
         if (qty > stock.quantity()) {
             throw new StockInsufficientException(id, qty, stock.quantity());
         }
