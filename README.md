@@ -257,9 +257,12 @@ Estas variables se configuran en `docker-compose.yml` para el stack de producci�
 | API Gateway (punto de entrada) | http://localhost:8080                   | Todas las peticiones van por aquí  |
 | Eureka Dashboard           | http://localhost:8761                        | Registro de servicios              |
 | RabbitMQ Management UI     | http://localhost:15672                       | Usuario: `guest` / Pass: `guest`   |
-| Swagger UI — product-service | http://localhost:8081/swagger-ui.html      | Solo accesible directo (no gateway) |
-| Swagger UI — order-service   | http://localhost:8082/swagger-ui.html      | Solo accesible directo (no gateway) |
-| Swagger UI — user-service    | http://localhost:8083/swagger-ui.html      | Solo accesible directo (no gateway) |
+| **Swagger UI agregado (gateway)** | **http://localhost:8080/swagger-ui.html** | **Recomendado.** Dropdown con product/order/user; botón **Authorize** para pegar el JWT y probar el flujo a través del gateway |
+| Swagger UI — product-service | http://localhost:8081/swagger-ui.html      | Acceso directo al servicio          |
+| Swagger UI — order-service   | http://localhost:8082/swagger-ui.html      | Acceso directo al servicio          |
+| Swagger UI — user-service    | http://localhost:8083/swagger-ui.html      | Acceso directo al servicio          |
+
+> **Para probar login + JWT:** abre el Swagger agregado del gateway → expande `POST /api/v1/auth/login`, haz *Try it out* con `admin@ecommerce.com` / `Admin123!` → copia el `token` de la respuesta → botón **Authorize** (arriba a la derecha) → pega el token → ya puedes ejecutar endpoints protegidos (crear/confirmar órdenes, operaciones ADMIN) y el gateway validará el JWT e inyectará `X-User-Id`/`X-User-Role`. Nota: el Swagger directo de product/order (`:8081`/`:8082`) no valida JWT (confían en los headers del gateway), así que para probar seguridad usa el Swagger del gateway.
 
 ---
 
