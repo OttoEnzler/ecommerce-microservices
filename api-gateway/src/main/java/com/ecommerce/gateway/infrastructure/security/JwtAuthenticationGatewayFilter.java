@@ -78,8 +78,10 @@ public class JwtAuthenticationGatewayFilter implements GlobalFilter, Ordered {
         if (path.startsWith("/api/v1/auth/")) {
             return true;
         }
-        // GET /api/v1/products/** — read-only catalog browsing
-        if (HttpMethod.GET.equals(method) && path.startsWith("/api/v1/products/")) {
+        // GET /api/v1/products and /api/v1/products/** — read-only catalog browsing.
+        // Match the bare list path (no trailing slash) as well as sub-paths.
+        if (HttpMethod.GET.equals(method)
+                && (path.equals("/api/v1/products") || path.startsWith("/api/v1/products/"))) {
             return true;
         }
         // Swagger / OpenAPI docs
