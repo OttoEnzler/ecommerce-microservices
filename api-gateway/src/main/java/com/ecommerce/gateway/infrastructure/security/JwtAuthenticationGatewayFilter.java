@@ -84,8 +84,9 @@ public class JwtAuthenticationGatewayFilter implements GlobalFilter, Ordered {
                 && (path.equals("/api/v1/products") || path.startsWith("/api/v1/products/"))) {
             return true;
         }
-        // Swagger / OpenAPI docs
-        if (path.startsWith("/swagger") || path.startsWith("/v3/api-docs")) {
+        // Swagger / OpenAPI docs — gateway UI, webjars, and routed service docs
+        if (path.startsWith("/swagger-ui") || path.startsWith("/webjars/")
+                || path.contains("/v3/api-docs")) {
             return true;
         }
         // Actuator health & info

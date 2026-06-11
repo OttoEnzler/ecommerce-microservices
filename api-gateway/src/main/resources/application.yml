@@ -25,6 +25,24 @@ spring:
           uri: lb://order-service
           predicates:
             - Path=/api/v1/orders/**
+        - id: product-docs
+          uri: lb://product-service
+          predicates:
+            - Path=/product-docs/v3/api-docs/**
+          filters:
+            - RewritePath=/product-docs/(?<segment>.*), /$\{segment}
+        - id: order-docs
+          uri: lb://order-service
+          predicates:
+            - Path=/order-docs/v3/api-docs/**
+          filters:
+            - RewritePath=/order-docs/(?<segment>.*), /$\{segment}
+        - id: user-docs
+          uri: lb://user-service
+          predicates:
+            - Path=/user-docs/v3/api-docs/**
+          filters:
+            - RewritePath=/user-docs/(?<segment>.*), /$\{segment}
 eureka:
   client:
     service-url:
@@ -39,3 +57,14 @@ management:
 app:
   jwt:
     secret: ${JWT_SECRET:change-me-in-prod-this-is-a-dev-only-secret-please-override-32bytes-min}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: user-service
+        url: /user-docs/v3/api-docs
+      - name: product-service
+        url: /product-docs/v3/api-docs
+      - name: order-service
+        url: /order-docs/v3/api-docs
+    use-root-path: true
